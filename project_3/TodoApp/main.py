@@ -1,5 +1,4 @@
 from fileinput import close
-
 from fastapi import FastAPI, Depends, HTTPException, status, Path
 from TodoApp.models import Todos
 from TodoApp.database import engine, SessionLocal
@@ -8,8 +7,6 @@ from typing import Annotated
 from pydantic import BaseModel, Field
 from routers import auth
 from TodoApp import models
-
-
 
 app = FastAPI()
 models.database.Base.metadata.create_all(bind=engine)
