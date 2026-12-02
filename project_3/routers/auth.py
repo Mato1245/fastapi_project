@@ -13,6 +13,12 @@ from jose import jwt, JWTError
 from dotenv import load_dotenv
 import os
 
+<<<<<<< Updated upstream
+=======
+<<<<<<< Updated upstream
+router = APIRouter()
+=======
+>>>>>>> Stashed changes
 router = APIRouter(
     prefix='/Auth', #divides application with a new title of Auth, so that all endpoints are under /Auth
     tags = ['Auth']
@@ -23,7 +29,12 @@ SECRET_KEY = os.environ['SECRET_KEY']
 ALGORITHM = os.getenv('algorithm')
 
 bcrypt_Context = CryptContext(schemes=['bcrypt'], deprecated='auto')
+<<<<<<< Updated upstream
 oauth2_bearer = OAuth2PasswordBearer(tokenUrl = 'token')
+=======
+oauth2_bearer = OAuth2PasswordBearer(tokenUrl = 'Auth/token')
+>>>>>>> Stashed changes
+>>>>>>> Stashed changes
 
 class CreateUserRequest(BaseModel):
     username: str
