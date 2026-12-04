@@ -1,8 +1,3 @@
-<<<<<<< Updated upstream
-=======
-<<<<<<< Updated upstream
-=======
->>>>>>> Stashed changes
 from typing import Annotated
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
@@ -10,10 +5,7 @@ from fastapi import APIRouter, Depends, HTTPException, Path
 from starlette import status
 from TodoApp.database import SessionLocal
 from .auth import get_current_user
-<<<<<<< Updated upstream
-=======
 from TodoApp.models import Todos
->>>>>>> Stashed changes
 
 router = APIRouter()
 
@@ -100,19 +92,3 @@ async def delete_todo(user: user_dependency, db: db_dependency, todo_id: int = P
     db.query(Todos).filter(Todos.id == todo_id).filter(Todos.owner_id == user.get('id')).delete()
 
     db.commit()
-<<<<<<< Updated upstream
-
-
-
-
-
-
-
-
-
-
-
-
-=======
->>>>>>> Stashed changes
->>>>>>> Stashed changes
