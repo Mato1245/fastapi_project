@@ -1,4 +1,3 @@
-<<<<<<< Updated upstream
 from fileinput import close
 from fastapi import FastAPI, Depends, HTTPException, status, Path
 from TodoApp.models import Todos
@@ -7,9 +6,7 @@ from sqlalchemy.orm import Session
 from typing import Annotated 
 from pydantic import BaseModel, Field
 from routers import auth
-=======
 from fastapi import FastAPI
->>>>>>> Stashed changes
 from TodoApp import models
 from TodoApp.database import engine
 from routers import auth, todos
@@ -19,7 +16,7 @@ app = FastAPI()
 models.database.Base.metadata.create_all(bind=engine)
 
 app.include_router(auth.router)
-<<<<<<< Updated upstream
+app.include_router(todos.router)
 
 def get_db():
     db = SessionLocal()
@@ -78,6 +75,6 @@ async def delete_todo(db: db_dependency, todo_id: int = Path(gt = 0)):
     db.query(Todos).filter(Todos.id == todo_id).delete()
 
     db.commit()
-=======
+
 app.include_router(todos.router)
->>>>>>> Stashed changes
+
