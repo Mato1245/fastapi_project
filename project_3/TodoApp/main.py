@@ -16,6 +16,7 @@ app = FastAPI()
 models.database.Base.metadata.create_all(bind=engine)
 
 app.include_router(auth.router)
+app.include_router(todos.router)
 
 def get_db():
     db = SessionLocal()
@@ -74,3 +75,6 @@ async def delete_todo(db: db_dependency, todo_id: int = Path(gt = 0)):
     db.query(Todos).filter(Todos.id == todo_id).delete()
 
     db.commit()
+
+app.include_router(todos.router)
+

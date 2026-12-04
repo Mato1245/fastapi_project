@@ -13,7 +13,6 @@ from jose import jwt, JWTError
 from dotenv import load_dotenv
 import os
 
-router = APIRouter()
 router = APIRouter(
     prefix='/Auth', #divides application with a new title of Auth, so that all endpoints are under /Auth
     tags = ['Auth']
