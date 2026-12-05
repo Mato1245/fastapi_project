@@ -20,7 +20,7 @@ router = APIRouter(
 
 load_dotenv()
 SECRET_KEY = os.environ['SECRET_KEY']
-ALGORITHM = os.getenv('algorithm')
+ALGORITHM = os.getenv('ALGORITHM', 'HS256')  # Default to HS256 if not set
 
 bcrypt_Context = CryptContext(schemes=['bcrypt'], deprecated='auto')
 oauth2_bearer = OAuth2PasswordBearer(tokenUrl = 'Auth/token')
@@ -55,8 +55,8 @@ def authenticate_user(username: str, password: str, db):
         return False
     return user
 
-def create_access_token(username:str, user_id:int, expires_delta:timedelta):
-    encode = {'sub': username, 'id' : user_id} #builds the payload with the users identity
+def create_access_token(username:str, user_id:int, role:str, expires_delta:timedelta):
+    encode = {'sub': username, 'id' : user_id, 'role': role} #builds the payload with the users identity
     expire = datetime.now(timezone.utc) + expires_delta #works out the expiry time
     encode.update({'exp': expire}) #adds the standard exp command to the payload
     return jwt.encode(encode, SECRET_KEY, algorithm = ALGORITHM) #signs the payload with the secret key and returns the token
@@ -66,9 +66,10 @@ async def get_current_user(token: Annotated[str, Depends(oauth2_bearer)]):
         payload = jwt.decode(token, SECRET_KEY, algorithms = [ALGORITHM])
         username: str = payload.get('sub')
         user_id: int = payload.get('id')
+        role: str = payload.get('role')
         if username is None or user_id is None:
             raise HTTPException(status_code = status.HTTP_401_UNAUTHORIZED, detail = 'Could not validate user.')
-        return {username: username, user_id: user_id}
+        return {'username': username, 'user_id': user_id, 'role': role}
     except JWTError:
         raise HTTPException(status_code = status.HTTP_401_UNAUTHORIZED, detail = 'Could not validate user.')
 
@@ -80,7 +81,8 @@ async def create_user(db: db_dependency, create_user_request: CreateUserRequest)
         first_name = create_user_request.first_name,
         last_name = create_user_request.last_name,
         hashed_password = bcrypt_Context.hash(create_user_request.password),
-        is_active = True
+        is_active = True,
+        role = create_user_request.role
     )
 
     db.add(create_user_model)
@@ -91,5 +93,5 @@ async def login_for_access_token(form_data: Annotated[OAuth2PasswordRequestForm,
     user = authenticate_user(form_data.username, form_data.password, db)
     if not user:
         raise HTTPException(status_code = status.HTTP_401_UNAUTHORIZED, detail = 'Could not validate user.')
-    token = create_access_token(user.username, user.id, timedelta(minutes = 20))
+    token = create_access_token(user.username, user.id, user.role, timedelta(minutes = 20))
     return {'access_token': token, 'token_type' : 'bearer'}

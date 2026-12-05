@@ -1,7 +1,8 @@
 from TodoApp import database
 from sqlalchemy import Column, Integer, String, Boolean, ForeignKey
+from TodoApp.database import Base
 
-class Users(database.Base):
+class Users(Base):
     __tablename__ = 'users'
 
     id = Column(Integer, primary_key=True, index=True)
@@ -14,7 +15,7 @@ class Users(database.Base):
     role = Column(String)
 
 
-class Todos(database.Base):
+class Todos(Base):
     __tablename__ = 'todos'
 
     id = Column(Integer, primary_key=True, index=True)
