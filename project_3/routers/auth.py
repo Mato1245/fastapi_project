@@ -20,7 +20,7 @@ router = APIRouter(
 
 load_dotenv()
 SECRET_KEY = os.environ['SECRET_KEY']
-ALGORITHM = os.getenv('ALGORITHM', 'HS256')  # Default to HS256 if not set
+ALGORITHM = os.getenv('ALGORITHM')
 
 bcrypt_Context = CryptContext(schemes=['bcrypt'], deprecated='auto')
 oauth2_bearer = OAuth2PasswordBearer(tokenUrl = 'Auth/token')
