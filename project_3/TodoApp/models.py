@@ -1,6 +1,5 @@
-from TodoApp import database
 from sqlalchemy import Column, Integer, String, Boolean, ForeignKey
-from TodoApp.database import Base
+from project_3.TodoApp.database import Base
 
 class Users(Base):
     __tablename__ = 'users'
@@ -13,6 +12,7 @@ class Users(Base):
     hashed_password = Column(String)
     is_active = Column(Boolean, default=True)
     role = Column(String)
+    phone_number = Column(String)
 
 
 class Todos(Base):

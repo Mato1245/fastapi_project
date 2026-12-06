@@ -4,9 +4,9 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
-from TodoApp.models import Users
+from project_3.TodoApp.models import Users
 from passlib.context import CryptContext
-from TodoApp.database import SessionLocal
+from project_3.TodoApp.database import SessionLocal
 from starlette import status
 from fastapi.security import OAuth2PasswordRequestForm, OAuth2PasswordBearer
 from jose import jwt, JWTError

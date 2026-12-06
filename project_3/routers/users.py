@@ -1,13 +1,12 @@
 from sqlalchemy.orm import Session
 from pydantic import BaseModel, Field
-from TodoApp.database import SessionLocal
-from routers import todos, auth
+from project_3.TodoApp.database import SessionLocal
 from fastapi import APIRouter, Depends, HTTPException, Path, status
 from typing import Annotated
 from .auth import get_current_user
 from typing import Annotated
-from .auth import Users
 from passlib.context import CryptContext
+from project_3.TodoApp.models import Users
 
 router = APIRouter(prefix = '/users', tags = ['users']) #divides application with a new title of users, so that all endpoints are under /users
 

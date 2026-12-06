@@ -3,8 +3,8 @@ from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 from fastapi import APIRouter, Depends, HTTPException, Path
 from starlette import status
-from TodoApp.models import Todos
-from TodoApp.database import SessionLocal
+from project_3.TodoApp.models import Todos, Users
+from project_3.TodoApp.database import SessionLocal
 from .auth import get_current_user
 
 router = APIRouter()
