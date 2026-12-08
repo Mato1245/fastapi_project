@@ -4,9 +4,9 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
-from TodoApp.models import Users
+from project_3.TodoApp.models import Users
 from passlib.context import CryptContext
-from TodoApp.database import SessionLocal
+from project_3.TodoApp.database import SessionLocal
 from starlette import status
 from fastapi.security import OAuth2PasswordRequestForm, OAuth2PasswordBearer
 from jose import jwt, JWTError
@@ -32,6 +32,7 @@ class CreateUserRequest(BaseModel):
     last_name:str
     password:str
     role:str
+    phone_number:str
 
 class token(BaseModel):
     access_token:str
@@ -82,7 +83,8 @@ async def create_user(db: db_dependency, create_user_request: CreateUserRequest)
         last_name = create_user_request.last_name,
         hashed_password = bcrypt_Context.hash(create_user_request.password),
         is_active = True,
-        role = create_user_request.role
+        role = create_user_request.role,
+        phone_number = create_user_request.phone_number
     )
 
     db.add(create_user_model)

@@ -1,6 +1,6 @@
 from fastapi import FastAPI
-from routers import auth, todos, admin, users
-from TodoApp import models, database
+from project_3.routers import admin, auth, todos, users
+from project_3.TodoApp import database, models
 
 app = FastAPI()
 
