@@ -1,8 +1,8 @@
-"""create_phone_number_for_user_column
+"""Add phone number
 
-Revision ID: 0001
+Revision ID: 001
 Revises: 
-Create Date: 2026-12-07 05:08:01.944211
+Create Date: 2026-12-08 18:23:18.173161
 
 """
 from typing import Sequence, Union
@@ -12,7 +12,7 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision: str = '0001'
+revision: str = '001'
 down_revision: Union[str, Sequence[str], None] = None
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
@@ -20,11 +20,9 @@ depends_on: Union[str, Sequence[str], None] = None
 
 def upgrade() -> None:
     """Upgrade schema."""
-    op.add_column('users', sa.Column('phone_number', sa.String(), nullable=True ))
-    pass
+    op.add_column('users', sa.Column('phone_number', sa.String(), nullable=True))
 
-  
+
 def downgrade() -> None:
     """Downgrade schema."""
     op.drop_column('users', 'phone_number')
-    pass
