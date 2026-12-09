@@ -1,5 +1,5 @@
 from sqlalchemy import Column, Integer, String, Boolean, ForeignKey
-from project_3.TodoApp.database import Base
+from .database import Base
 
 class Users(Base):
     __tablename__ = 'users'

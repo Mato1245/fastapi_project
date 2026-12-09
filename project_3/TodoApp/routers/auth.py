@@ -4,14 +4,14 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
-from project_3.TodoApp.models import Users
 from passlib.context import CryptContext
-from project_3.TodoApp.database import SessionLocal
 from starlette import status
 from fastapi.security import OAuth2PasswordRequestForm, OAuth2PasswordBearer
 from jose import jwt, JWTError
 from dotenv import load_dotenv
 import os
+from ..models import Users
+from ..database import SessionLocal
 
 router = APIRouter(
     prefix='/Auth', #divides application with a new title of Auth, so that all endpoints are under /Auth

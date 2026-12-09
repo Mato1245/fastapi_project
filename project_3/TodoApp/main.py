@@ -1,10 +1,16 @@
 from fastapi import FastAPI
-from project_3.routers import admin, auth, todos, users
-from project_3.TodoApp import database, models
+from .routers import admin, auth, todos, users
+from .routers import users
+from . import database, models
 
 app = FastAPI()
 
 models.Base.metadata.create_all(bind=database.engine)
+
+#health check endpoint
+@app.get("/health")
+def health_check():
+    return {'status': 'Healthy'}
 
 app.include_router(auth.router)
 app.include_router(todos.router)

@@ -3,12 +3,12 @@ from logging.config import fileConfig
 from sqlalchemy import engine_from_config
 from sqlalchemy import pool
 from sqlalchemy import create_engine, pool
-from project_3.TodoApp.database import DATABASE_URL
+from ..database import DATABASE_URL
 
 
 from alembic import context
 
-from project_3.TodoApp import models
+from .. import models
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
