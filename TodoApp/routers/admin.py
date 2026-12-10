@@ -3,9 +3,9 @@ from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 from fastapi import APIRouter, Depends, HTTPException, Path
 from starlette import status
-from ..models import Todos
-from ..database import SessionLocal
-from .auth import get_current_user
+from models import Todos
+from database import SessionLocal
+from routers import auth
 
 router = APIRouter(
     prefix='/Admin', #divides application with a new title of Admin, so that all endpoints are under /Admin
@@ -19,7 +19,7 @@ def get_db():
         db.close()
 
 db_dependency = Annotated[Session, Depends(get_db)]
-user_dependency = Annotated[dict, Depends(get_current_user)]
+user_dependency = Annotated[dict, Depends(auth.get_current_user)]
 
 @router.get("/todo", status_code = status.HTTP_200_OK)
 async def read_all(user: user_dependency, db: db_dependency):
