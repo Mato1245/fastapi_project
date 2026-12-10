@@ -1,7 +1,7 @@
+from importlib import metadata
 from fastapi import FastAPI
-import database
-import models
-from routers import admin, auth, todos, users
+from .import database, models
+from .routers import admin, auth, todos, users
 
 app = FastAPI()
 
