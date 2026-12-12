@@ -18,7 +18,7 @@ DATABASE_URL = URL.create(
 #picks the environment(fallsback to dev if APP_ENV is not set)
 APP_ENV = os.getenv("APP_ENV", "dev")
 
-DB_NAME = os.getenv("PROD_DB_NAME") if APP_ENV == "prod" else os.getenv("DEV_DB_NAME")
+DB_NAME = os.getenv("DEV_DB_NAME") if APP_ENV == "dev" else os.getenv("TEST_DB_NAME")
 print(f"Running in {APP_ENV}: database -> {DB_NAME}")
 
 engine = create_engine(DATABASE_URL)
@@ -28,5 +28,12 @@ engine = create_engine(DATABASE_URL)
 # autocommit=False: changes are not saved until you call db.commit().
 SessionLocal = sessionmaker(autocommit = False, autoflush = False, bind = engine)
 
+def get_db():
+    db =SessionLocal
+    try:
+        yield db 
+    finally:
+        db.close()
+        
 # Base class for all models; each subclass becomes a database table
 Base = declarative_base()
