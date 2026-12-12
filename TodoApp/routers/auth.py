@@ -11,7 +11,7 @@ from jose import jwt, JWTError
 from dotenv import load_dotenv
 import os
 from ..models import Users
-from ..database import SessionLocal
+from ..database import SessionLocal, get_db
 
 router = APIRouter(
     prefix='/Auth', #divides application with a new title of Auth, so that all endpoints are under /Auth
@@ -38,14 +38,6 @@ class token(BaseModel):
     access_token:str
     token_type:str
 
-def get_db():
-    db = SessionLocal()
-    try:
-        yield db
-    finally:
-        db.close()
-
- 
 db_dependency = Annotated[Session, Depends(get_db)]
  
 def authenticate_user(username: str, password: str, db):
