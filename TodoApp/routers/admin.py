@@ -3,9 +3,9 @@ from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 from fastapi import APIRouter, Depends, HTTPException, Path
 from starlette import status
-from models import Todos
-from database import SessionLocal
-from routers import auth
+from ..models import Todos
+from ..database import SessionLocal
+from . import auth
 
 router = APIRouter(
     prefix='/Admin', #divides application with a new title of Admin, so that all endpoints are under /Admin

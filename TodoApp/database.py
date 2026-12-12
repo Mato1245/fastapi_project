@@ -4,7 +4,7 @@ from sqlalchemy.orm import declarative_base #imports the function that craetes d
 from dotenv import load_dotenv
 import os
 
-# creates db_url 
+# creates db_url (postgresql://postgres:password@localhost:port/db_name)
 load_dotenv()
 DATABASE_URL = URL.create(
     "postgresql+psycopg2",
@@ -15,9 +15,13 @@ DATABASE_URL = URL.create(
     database = os.getenv("DB_NAME")
 )
 
-SQLALCHEMY_DATABASE_URL = DATABASE_URL
+#picks the environment(fallsback to dev if APP_ENV is not set)
+APP_ENV = os.getenv("APP_ENV", "dev")
 
-engine = create_engine(SQLALCHEMY_DATABASE_URL)
+DB_NAME = os.getenv("PROD_DB_NAME") if APP_ENV == "prod" else os.getenv("DEV_DB_NAME")
+print(f"Running in {APP_ENV}: database -> {DB_NAME}")
+
+engine = create_engine(DATABASE_URL)
 
 # sessionmaker builds a configured template. Each time you call SessionLocal(), you get a new session with these settings. 
 # bind=engine tells the sessions which database to use, through the engine you created from your URL.
