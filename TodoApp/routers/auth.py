@@ -14,8 +14,8 @@ from ..models import Users
 from ..database import SessionLocal, get_db
 
 router = APIRouter(
-    prefix='/Auth', #divides application with a new title of Auth, so that all endpoints are under /Auth
-    tags = ['Auth']
+    prefix='/auth', #divides application with a new title of Auth, so that all endpoints are under /Auth
+    tags = ['auth']
 )
 
 load_dotenv()
@@ -41,7 +41,7 @@ class token(BaseModel):
 db_dependency = Annotated[Session, Depends(get_db)]
  
 def authenticate_user(username: str, password: str, db):
-    user = db.query(Users).filter(Users.username==username).first() 
+    user = db.query(Users).filter(Users.user_name==user_name).first() 
     if not user:
         return False
     if not bcrypt_Context.verify(password, user.hashed_password):
@@ -49,10 +49,10 @@ def authenticate_user(username: str, password: str, db):
     return user
 
 def create_access_token(username:str, user_id:int, role:str, expires_delta:timedelta):
-    encode = {'sub': username, 'id' : user_id, 'role': role} #builds the payload with the users identity
-    expire = datetime.now(timezone.utc) + expires_delta #works out the expiry time
-    encode.update({'exp': expire}) #adds the standard exp command to the payload
-    return jwt.encode(encode, SECRET_KEY, algorithm = ALGORITHM) #signs the payload with the secret key and returns the token
+    encode = {'sub': username, 'id' : user_id, 'role': role}        #builds the payload with the users identity
+    expire = datetime.now(timezone.utc) + expires_delta             #works out the expiry time
+    encode.update({'exp': expire})                                  #adds the standard exp command to the payload
+    return jwt.encode(encode, SECRET_KEY, algorithm = ALGORITHM)    #signs the payload with the secret key and returns the token
 
 async def get_current_user(token: Annotated[str, Depends(oauth2_bearer)]):
     try:
@@ -70,7 +70,7 @@ async def get_current_user(token: Annotated[str, Depends(oauth2_bearer)]):
 async def create_user(db: db_dependency, create_user_request: CreateUserRequest):
     create_user_model = Users( 
         email = create_user_request.email,
-        username = create_user_request.username,
+        user_name = create_user_request.username,
         first_name = create_user_request.first_name,
         last_name = create_user_request.last_name,
         hashed_password = bcrypt_Context.hash(create_user_request.password),
@@ -87,5 +87,5 @@ async def login_for_access_token(form_data: Annotated[OAuth2PasswordRequestForm,
     user = authenticate_user(form_data.username, form_data.password, db)
     if not user:
         raise HTTPException(status_code = status.HTTP_401_UNAUTHORIZED, detail = 'Could not validate user.')
-    token = create_access_token(user.username, user.id, user.role, timedelta(minutes = 20))
+    token = create_access_token(user.user_name, user.id, user.role, timedelta(minutes = 20))
     return {'access_token': token, 'token_type' : 'bearer'}
