@@ -41,7 +41,7 @@ class token(BaseModel):
 db_dependency = Annotated[Session, Depends(get_db)]
  
 def authenticate_user(username: str, password: str, db):
-    user = db.query(Users).filter(Users.user_name==user_name).first() 
+    user = db.query(Users).filter(Users.user_name==username).first() 
     if not user:
         return False
     if not bcrypt_Context.verify(password, user.hashed_password):
