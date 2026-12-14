@@ -4,19 +4,14 @@ from sqlalchemy.orm import Session
 from fastapi import APIRouter, Depends, HTTPException, Path
 from starlette import status
 from ..models import Todos
-from ..database import SessionLocal
+from ..database import SessionLocal, get_db
 from . import auth
 
 router = APIRouter(
-    prefix='/Admin', #divides application with a new title of Admin, so that all endpoints are under /Admin
-    tags = ['Admin']
+    prefix='/admin', #divides application with a new title of admin, so that all endpoints are under /admin
+    tags = ['admin']
 )
-def get_db():
-    db = SessionLocal()
-    try:
-        yield db
-    finally:
-        db.close()
+
 
 db_dependency = Annotated[Session, Depends(get_db)]
 user_dependency = Annotated[dict, Depends(auth.get_current_user)]

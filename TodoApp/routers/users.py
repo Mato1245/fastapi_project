@@ -6,16 +6,9 @@ from typing import Annotated
 from passlib.context import CryptContext
 from ..models import Users
 from .auth import get_current_user
-from ..database import SessionLocal
+from ..database import SessionLocal, get_db
 
 router = APIRouter(prefix = '/users', tags = ['users']) #divides application with a new title of users, so that all endpoints are under /users
-
-def get_db():
-    db = SessionLocal()
-    try:
-        yield db
-    finally:
-        db.close()
 
 db_dependency = Annotated[Session, Depends(get_db)]
 db_user_dependency = Annotated[dict, Depends(get_current_user)]

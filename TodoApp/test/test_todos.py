@@ -1,61 +1,13 @@
-import pytest
-from sqlalchemy import create_engine, text
-from dotenv import load_dotenv
-import os
-from sqlalchemy.pool import StaticPool
-from fastapi.testclient import TestClient
 from fastapi import status
-from ..database import get_db, Base, engine, DATABASE_URL, sessionmaker
-from ..routers.todos import get_db, get_current_user 
+from ..database import get_db                     # same place the routers import it from
+from ..routers.auth import get_current_user       # same place the routers import it from
 from ..main import app
 from ..models import Todos
-
-load_dotenv()
-SQLALCHEMY_DATABASE_URL = DATABASE_URL.set(database=os.getenv("TEST_DB_NAME"))
-
-engine = create_engine(SQLALCHEMY_DATABASE_URL)
-
-TestingSessionLocal = sessionmaker(autocommit=False, autoflush = False, bind = engine )
-
-Base.metadata.create_all(bind = engine)
-
-#override db
-def override_get_db():
-    db = TestingSessionLocal()
-    try:
-        yield db
-    finally:
-        db.close()
-
-#override current_user
-def override_get_current_user():
-    return {'username': 'codingwithAdrian', 'id': 1, 'user_role': 'admin'}
+from .utils import *                              # shared engine, session, overrides, client, test_todo
 
 #override db and current_user dependencies
 app.dependency_overrides[get_db] = override_get_db
 app.dependency_overrides[get_current_user] = override_get_current_user
-
-# wrapping dependencies to Testclient
-client = TestClient(app)
-
-@pytest.fixture
-def test_todo():    # Create a sample todo for tests
-    todo = Todos(
-        title = "Learn to code!",
-        description = "Need to learn everyday!",
-        priority = 5,
-        complete = False,
-        owner_id = 1,
-    )
-
-    db = TestingSessionLocal()              # Save todo to the test database
-    db.add(todo)                            # Stage the todo to be saved
-    db.commit()                             # Save it to the database (database assigns the id)
-    db.refresh(todo)                        # Reload the saved row so todo.id is available
-    yield todo                              # Hand the todo to the test
-    with engine.connect() as connection:    # Open a connection to the test database
-        connection.execute(text("DELETE FROM todos;"))     # Delete every row in the todos table
-        connection.commit()                                # Save the deletion
 
 
 """ Test: logged-in user gets a list containing the fixture's todo"""
