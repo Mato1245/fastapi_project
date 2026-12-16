@@ -1,0 +1,42 @@
+{% extends 'layout.html' %}
+
+{% block title %}Add Todo | TodoApp{% endblock %}
+
+{% block content %}
+<section class="editor-layout">
+    <a class="back-link" href="/todos/todo-page">
+        <span aria-hidden="true">←</span> Back to tasks
+    </a>
+    <div class="editor-card">
+        <div class="editor-heading">
+            <p class="eyebrow">New task</p>
+            <h1>What needs doing?</h1>
+        </div>
+        <form id="todoForm" class="app-form">
+            <div class="form-field">
+                <label for="title">Task title</label>
+                <input type="text" class="form-control" id="title" name="title" minlength="3" maxlength="100" placeholder="e.g. Prepare project notes" required>
+            </div>
+            <div class="form-field">
+                <label for="description">Description</label>
+                <textarea class="form-control" id="description" name="description" rows="5" minlength="3" maxlength="100" placeholder="Add any details that will help..." required></textarea>
+                <div class="field-help"><span>Minimum 3 characters</span><span id="descriptionCount">0 / 100</span></div>
+            </div>
+            <div class="form-field priority-field">
+                <label for="priority">Priority</label>
+                <select class="form-control" id="priority" name="priority">
+                    <option value="1">P1 · Low</option>
+                    <option value="2">P2 · Normal</option>
+                    <option value="3" selected>P3 · Medium</option>
+                    <option value="4">P4 · High</option>
+                    <option value="5">P5 · Urgent</option>
+                </select>
+            </div>
+            <div class="form-actions">
+                <a href="/todos/todo-page" class="btn app-secondary">Cancel</a>
+                <button type="submit" class="btn app-primary">Create task</button>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

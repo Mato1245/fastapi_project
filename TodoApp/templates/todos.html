@@ -1,0 +1,62 @@
+{% extends 'layout.html' %}
+
+{% block title %}My Todos | TodoApp{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div>
+        <p class="eyebrow">My workspace</p>
+        <h1>Good to see you, {{ user.username }}</h1>
+        <p class="page-subtitle">Keep the day focused, one task at a time.</p>
+    </div>
+    <a href="/todos/add-todo-page" class="btn app-primary">
+        <span aria-hidden="true">+</span> Add task
+    </a>
+</section>
+
+<section class="task-card">
+    <div class="task-card-header">
+        <div>
+            <h2>My tasks</h2>
+            <p>{{ todos|length }} {{ 'task' if todos|length == 1 else 'tasks' }}</p>
+        </div>
+    </div>
+    <div class="task-card-body">
+        {% if todos %}
+        <div class="task-list">
+            {% for todo in todos %}
+            <article class="task-row {% if todo.complete %}is-complete{% endif %}">
+                <div class="task-check" aria-hidden="true">
+                    {% if todo.complete %}
+                    <svg viewBox="0 0 24 24"><path d="M6.5 12l3.5 3.5 7.5-7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    {% endif %}
+                </div>
+                <div class="task-main">
+                    <h3>{{ todo.title }}</h3>
+                    {% if todo.description %}
+                    <p>{{ todo.description }}</p>
+                    {% endif %}
+                </div>
+                <div class="task-meta">
+                    <span class="priority priority-{{ todo.priority }}">P{{ todo.priority }}</span>
+                    <span class="status-pill {% if todo.complete %}done{% else %}open{% endif %}">
+                        {{ 'Completed' if todo.complete else 'In progress' }}
+                    </span>
+                </div>
+                <a href="/todos/edit-todo-page/{{ todo.id }}" class="icon-button" aria-label="Edit {{ todo.title }}">
+                    <svg viewBox="0 0 24 24"><path d="M14.7 5.3l4 4M5 19l3.8-.8L18.5 8.5a2.1 2.1 0 00-3-3L5.8 15.2 5 19z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+            </article>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <div class="empty-icon" aria-hidden="true">✓</div>
+            <h3>Your task list is clear</h3>
+            <p>Add a task to turn plans into progress.</p>
+            <a href="/todos/add-todo-page" class="btn app-primary">Create first task</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
