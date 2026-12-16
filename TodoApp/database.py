@@ -21,6 +21,7 @@ APP_ENV = os.getenv("APP_ENV", "dev")
 DB_NAME = os.getenv("DEV_DB_NAME") if APP_ENV == "dev" else os.getenv("TEST_DB_NAME")
 print(f"Running in {APP_ENV}: database -> {DB_NAME}")
 
+DATABASE_URL = DATABASE_URL.set(database=DB_NAME)
 engine = create_engine(DATABASE_URL)
 
 # sessionmaker builds a configured template. Each time you call SessionLocal(), you get a new session with these settings. 
@@ -29,7 +30,7 @@ engine = create_engine(DATABASE_URL)
 SessionLocal = sessionmaker(autocommit = False, autoflush = False, bind = engine)
 
 def get_db():
-    db =SessionLocal
+    db =SessionLocal()
     try:
         yield db 
     finally:

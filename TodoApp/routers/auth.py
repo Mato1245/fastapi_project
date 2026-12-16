@@ -1,7 +1,7 @@
 from datetime import timedelta, datetime, timezone
 from enum import auto
 from typing import Annotated
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 from passlib.context import CryptContext
@@ -12,6 +12,7 @@ from dotenv import load_dotenv
 import os
 from ..models import Users
 from ..database import SessionLocal, get_db
+from fastapi.templating import Jinja2Templates
 
 router = APIRouter(
     prefix='/auth', #divides application with a new title of Auth, so that all endpoints are under /Auth
@@ -39,7 +40,19 @@ class token(BaseModel):
     token_type:str
 
 db_dependency = Annotated[Session, Depends(get_db)]
- 
+
+templates = Jinja2Templates(directory="TodoApp/templates")
+
+### Pages ###
+@router.get("/login-page")
+def render_login_page(request: Request):
+    return templates.TemplateResponse(request, "login.html")
+
+@router.get("/register-page")
+def render_register_page(request: Request):
+    return templates.TemplateResponse(request, "register.html")
+### Endpoints ###
+
 def authenticate_user(username: str, password: str, db):
     user = db.query(Users).filter(Users.user_name==username).first() 
     if not user:
