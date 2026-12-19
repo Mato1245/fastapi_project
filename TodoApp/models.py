@@ -1,18 +1,18 @@
-from TodoApp import database
 from sqlalchemy import Column, Integer, String, Boolean, ForeignKey
-from TodoApp.database import Base
+from .database import Base
 
 class Users(Base):
     __tablename__ = 'users'
 
     id = Column(Integer, primary_key=True, index=True)
     email = Column(String, unique=True)
-    username = Column(String, unique=True)
+    user_name = Column(String, unique=True)
     first_name = Column(String)
     last_name = Column(String)
     hashed_password = Column(String)
     is_active = Column(Boolean, default=True)
     role = Column(String)
+    phone_number = Column(String)
 
 
 class Todos(Base):

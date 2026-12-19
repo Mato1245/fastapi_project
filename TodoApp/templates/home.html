@@ -1,0 +1,14 @@
+<!DOCTYPE html>                                                                          <!-- tells the browser this is an HTML5 page -->
+<html lang="en">                                                                         <!-- root element, page language is English -->
+<head>                                                                                   <!-- page settings and linked files, not shown on screen -->
+    <meta charset="UTF-8">                                                               <!-- character encoding so all text displays correctly -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">               <!-- scales the page properly on phones -->
+    <title>TodoApp</title>                                                               <!-- text shown in the browser tab -->
+    <link rel="stylesheet" href="{{ url_for('static', path='/CSS/base.css') }}">         <!-- loads base.css from the /static mount -->
+</head>
+<body>                                                                                   <!-- everything visible on the page goes here -->
+    <h1>Welcome to this FastAPI Course</h1>                                              <!-- main heading, styled red by base.css -->
+
+    <script src="{{ url_for('static', path='/js/base.js') }}"></script>                  <!-- loads base.js after the page content -->
+</body>
+</html>

@@ -1,0 +1,50 @@
+{% extends 'layout.html' %}
+
+{% block title %}Edit Todo | TodoApp{% endblock %}
+
+{% block content %}
+<section class="editor-layout">
+    <a class="back-link" href="/todos/todo-page">
+        <span aria-hidden="true">←</span> Back to tasks
+    </a>
+    <div class="editor-card">
+        <div class="editor-heading">
+            <p class="eyebrow">Task details</p>
+            <h1>Edit task</h1>
+        </div>
+        <form id="editTodoForm" class="app-form" data-todo-id="{{ todo.id }}">
+            <div class="form-field">
+                <label for="title">Task title</label>
+                <input type="text" class="form-control" id="title" name="title" value="{{ todo.title }}" minlength="3" maxlength="100" required>
+            </div>
+            <div class="form-field">
+                <label for="description">Description</label>
+                <textarea class="form-control" id="description" name="description" rows="5" minlength="3" maxlength="100" required>{{ todo.description }}</textarea>
+                <div class="field-help"><span>Minimum 3 characters</span><span id="descriptionCount">{{ todo.description|length }} / 100</span></div>
+            </div>
+            <div class="form-field priority-field">
+                <label for="priority">Priority</label>
+                <select class="form-control" id="priority" name="priority">
+                    {% for p in range(1, 6) %}
+                    <option value="{{ p }}" {% if todo.priority == p %}selected{% endif %}>P{{ p }} · {{ ['Low', 'Normal', 'Medium', 'High', 'Urgent'][p-1] }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <label class="completion-toggle" for="complete">
+                <input type="checkbox" class="form-check-input" id="complete" name="complete" {% if todo.complete %}checked{% endif %}>
+                <span>
+                    <strong>Mark as complete</strong>
+                    <small>Move this task out of your active list</small>
+                </span>
+            </label>
+            <div class="form-actions form-actions-edit">
+                <button type="button" class="btn app-danger" id="deleteButton">Delete task</button>
+                <div>
+                    <a href="/todos/todo-page" class="btn app-secondary">Cancel</a>
+                    <button type="submit" class="btn app-primary">Save changes</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

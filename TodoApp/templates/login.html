@@ -1,0 +1,27 @@
+{% extends 'layout.html' %}
+
+{% block title %}Log in | TodoApp{% endblock %}
+
+{% block content %}
+<section class="auth-layout">
+    <div class="auth-panel">
+        <div class="auth-heading">
+            <p class="eyebrow">Welcome back</p>
+            <h1>Log in to your workspace</h1>
+            <p>Pick up where you left off.</p>
+        </div>
+        <form id="loginForm" class="app-form" method="post" action="javascript:void(0)">
+            <div class="form-field">
+                <label for="username">Username</label>
+                <input type="text" class="form-control" id="username" name="username" autocomplete="username" placeholder="Enter your username" required>
+            </div>
+            <div class="form-field">
+                <label for="password">Password</label>
+                <input type="password" class="form-control" id="password" name="password" autocomplete="current-password" placeholder="Enter your password" required>
+            </div>
+            <button type="submit" class="btn app-primary app-submit">Log in</button>
+        </form>
+        <p class="auth-switch">New to Taskly? <a href="/auth/register-page">Create an account</a></p>
+    </div>
+</section>
+{% endblock %}
