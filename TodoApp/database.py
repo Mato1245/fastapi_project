@@ -6,7 +6,7 @@ import os
 
 # creates db_url (postgresql://postgres:password@localhost:port/db_name)
 load_dotenv()
-DATABASE_URL = os.get("DATABASE_URL") or URL.create(
+DATABASE_URL = os.getenv("DATABASE_URL") or URL.create(
     "postgresql+psycopg2",
     username = os.getenv("DB_USERNAME"),
     password = os.getenv("DB_PASSWORD") or None,
