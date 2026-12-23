@@ -21,7 +21,9 @@ APP_ENV = os.getenv("APP_ENV", "dev")
 DB_NAME = os.getenv("DEV_DB_NAME") if APP_ENV == "dev" else os.getenv("TEST_DB_NAME")
 print(f"Running in {APP_ENV}: database -> {DB_NAME}")
 
-DATABASE_URL = DATABASE_URL.set(database=DB_NAME)
+if not os.getenv("DATABASE_URL"):     #local
+    DATABASE_URL = DATABASE_URL.set(database=DB_NAME)       # pick the database from APP_ENV
+
 engine = create_engine(DATABASE_URL)
 
 # sessionmaker builds a configured template. Each time you call SessionLocal(), you get a new session with these settings. 
